@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+   previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  
+}
+
+// =============================
+// USER — Student এবং Admin দুজনেই
+// =============================
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // একজন user অনেক video দেখতে পারে
+  progress  VideoProgress[]
+}
+
+// User এর role
+enum Role {
+  ADMIN
+  STUDENT
+}
+
+// =============================
+// COURSE — মূল কোর্স
+// =============================
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  thumbnail   String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // একটা course-এ অনেক module থাকবে
+  modules     Module[]
+}
+
+// =============================
+// MODULE — Course-এর ভেতরে Chapter
+// =============================
+model Module {
+  id        String   @id @default(cuid())
+  title     String
+  order     Int      // কত নম্বর module (1, 2, 3...)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // কোন course-এর module
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  // একটা module-এ অনেক video থাকবে
+  videos    Video[]
+}
+
+// =============================
+// VIDEO — Module-এর ভেতরে Video
+// =============================
+model Video {
+  id           String   @id @default(cuid())
+  title        String
+  youtubeId    String   // YouTube video ID (URL থেকে)
+  order        Int      // কত নম্বর video (1, 2, 3...)
+  duration     Int?     // seconds-এ duration
+  isLocked     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // কোন module-এর video
+  moduleId     String
+  module       Module   @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  // কোন কোন student এই video দেখেছে
+  progress     VideoProgress[]
+}
+
+// =============================
+// VIDEO PROGRESS — কে কোন video দেখেছে
+// =============================
+model VideoProgress {
+  id          String   @id @default(cuid())
+  isCompleted Boolean  @default(false)
+  watchedAt   DateTime @default(now())
+
+  // কোন user
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // কোন video
+  videoId     String
+  video       Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  // একজন user একটা video একবারই progress রাখবে
+  @@unique([userId, videoId])
+}
