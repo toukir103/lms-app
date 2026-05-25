@@ -62,55 +62,80 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ## Folder Structure
 lms-app/
 ├── app/
+│   ├── page.tsx                          ← Landing page (Homepage)
+│   ├── login/
+│   │   └── page.tsx                      ← Login page
+│   ├── register/
+│   │   └── page.tsx                      ← Register page
+│   │
+│   ├── courses/                          ✨ নতুন
+│   │   └── page.tsx                      ← Public courses list
+│   ├── about/                            ✨ নতুন
+│   │   └── page.tsx                      ← About page
+│   ├── contact/                          ✨ নতুন
+│   │   └── page.tsx                      ← Contact page
+│   │
 │   ├── api/
-│   │   ├── auth/[...nextauth]/route.ts
-│   │   ├── register/route.ts
-│   │   ├── progress/route.ts
+│   │   ├── auth/
+│   │   │   └── [...nextauth]/
+│   │   │       └── route.ts
+│   │   ├── register/
+│   │   │   └── route.ts
+│   │   ├── progress/
+│   │   │   └── route.ts
 │   │   └── admin/
 │   │       └── courses/
-│   │           ├── route.ts (GET, POST)
+│   │           ├── route.ts              ← GET, POST
 │   │           └── [courseId]/
-│   │               ├── route.ts (GET, PATCH, DELETE)
+│   │               ├── route.ts          ← GET, PATCH, DELETE
 │   │               └── modules/
-│   │                   ├── route.ts (POST)
+│   │                   ├── route.ts      ← POST
 │   │                   └── [moduleId]/
-│   │                       ├── route.ts (DELETE)
+│   │                       ├── route.ts  ← DELETE
 │   │                       └── videos/
-│   │                           ├── route.ts (GET, POST)
-│   │                           └── [videoId]/route.ts (PATCH, DELETE)
+│   │                           ├── route.ts          ← GET, POST
+│   │                           └── [videoId]/
+│   │                               └── route.ts      ← PATCH, DELETE
+│   │
 │   ├── admin/
-│   │   ├── layout.tsx (Admin sidebar layout)
-│   │   ├── page.tsx (Admin dashboard)
+│   │   ├── layout.tsx                    ← Admin sidebar layout
+│   │   ├── page.tsx                      ← Admin dashboard
 │   │   ├── courses/
-│   │   │   ├── page.tsx (Course list)
-│   │   │   ├── new/page.tsx (New course)
+│   │   │   ├── page.tsx                  ← Course list
+│   │   │   ├── new/
+│   │   │   │   └── page.tsx              ← New course
 │   │   │   └── [courseId]/
-│   │   │       ├── page.tsx (Edit course)
+│   │   │       ├── page.tsx              ← Edit course
 │   │   │       └── modules/
-│   │   │           ├── page.tsx (Module list)
+│   │   │           ├── page.tsx          ← Module list
 │   │   │           └── [moduleId]/
-│   │   │               └── videos/page.tsx (Video list + lock/unlock)
+│   │   │               └── videos/
+│   │   │                   └── page.tsx  ← Video list + lock/unlock
 │   │   └── users/
-│   ├── dashboard/
-│   │   ├── layout.tsx (Navbar layout)
-│   │   ├── page.tsx (Student home)
-│   │   ├── courses/
-│   │   │   ├── page.tsx (Course list)
-│   │   │   └── [courseId]/
-│   │   │       ├── page.tsx (Course detail + module list)
-│   │   │       └── watch/
-│   │   │           └── [videoId]/page.tsx (Video player)
-│   │   └── progress/
-│   │       └── page.tsx (Progress tracking)
-│   ├── login/page.tsx
-│   ├── register/page.tsx
-│   └── page.tsx (Landing page)
+│   │       └── page.tsx
+│   │
+│   └── dashboard/
+│       ├── layout.tsx                    ← Navbar layout
+│       ├── page.tsx                      ← Student home
+│       ├── courses/
+│       │   ├── page.tsx                  ← Course list
+│       │   └── [courseId]/
+│       │       ├── page.tsx              ← Course detail + module list
+│       │       └── watch/
+│       │           └── [videoId]/
+│       │               └── page.tsx      ← Video player
+│       └── progress/
+│           └── page.tsx                  ← Progress tracking
+│
 ├── components/
 │   └── VideoPlayer.tsx
+│
 ├── lib/
 │   └── prisma.ts
+│
 ├── prisma/
 │   └── schema.prisma
+│
 ├── auth.ts
 └── proxy.ts
 
@@ -122,12 +147,17 @@ lms-app/
 - VideoProgress: id, isCompleted, watchedAt, userId, videoId
 
 ## Color Scheme (EAAC Brand)
-- Background: #020B18 (deep navy)
-- Card BG: #020F22
-- Primary: #0066FF (electric blue)
-- Accent: #00AAFF (cyan blue)
-- Text: #FFFFFF
-- Border: #0066FF44
+const colors = {
+  background: "#F4F8FF",
+  primary: "#0047FF",
+  secondary: "#0066FF",
+  accent: "#00AEEF",
+  dark: "#021B44",
+  card: "#FFFFFF",
+  border: "#B7D4FF",
+  text: "#0F172A",
+  lightText: "#64748B",
+};
 
 ## Completed Phases
 ✅ Phase 1 — Project Setup (Next.js + Prisma + PostgreSQL)
@@ -149,15 +179,3 @@ lms-app/
 আমি এই project এ [এখানে তোমার change লেখো] করতে চাই।
 
 
-// EAAC Official Color Palette
-const colors = {
-  background: "#F4F8FF",
-  primary: "#0047FF",
-  secondary: "#0066FF",
-  accent: "#00AEEF",
-  dark: "#021B44",
-  card: "#FFFFFF",
-  border: "#B7D4FF",
-  text: "#0F172A",
-  lightText: "#64748B",
-};

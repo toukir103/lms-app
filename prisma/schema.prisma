@@ -20,8 +20,14 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+ emailVerified     Boolean   @default(false)
+  verificationToken String?   @unique
+  tokenExpiry       DateTime?
+
   // একজন user অনেক video দেখতে পারে
   progress  VideoProgress[]
+  enrollments Enrollment[]
+  payments    Payment[]
 }
 
 // User এর role
@@ -43,6 +49,9 @@ model Course {
   updatedAt   DateTime @updatedAt
 
   // একটা course-এ অনেক module থাকবে
+  price       Float?
+  enrollments Enrollment[]
+  payments    Payment[]
   modules     Module[]
 }
 
@@ -103,4 +112,39 @@ model VideoProgress {
 
   // একজন user একটা video একবারই progress রাখবে
   @@unique([userId, videoId])
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  userId        String
+  courseId      String
+  amount        Float
+  currency      String        @default("BDT")
+  status        PaymentStatus @default(PENDING)
+  transactionId String?       @unique
+  sslSessionId  String?       @unique
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  CANCELLED
 }

@@ -9,11 +9,13 @@ export default function LoginPage() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [unverifiedEmail, setUnverifiedEmail] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setError("");
+    setUnverifiedEmail("");
 
     const formData = new FormData(e.currentTarget);
     const email = formData.get("email") as string;
@@ -26,13 +28,43 @@ export default function LoginPage() {
     });
 
     if (result?.error) {
-      setError("Email বা Password ভুল আছে");
+      // ✅ Email verified না হলে আলাদা message
+      if (result.error === "EMAIL_NOT_VERIFIED") {
+        setUnverifiedEmail(email);
+        setError("EMAIL_NOT_VERIFIED");
+      } else {
+        setError("Email বা Password ভুল আছে");
+      }
       setLoading(false);
       return;
     }
 
     router.push("/dashboard");
     router.refresh();
+  }
+
+  // ✅ Verification email আবার পাঠানো
+  async function handleResendVerification() {
+    if (!unverifiedEmail) return;
+    setLoading(true);
+
+    try {
+      const res = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: unverifiedEmail }),
+      });
+
+      if (res.ok) {
+        setError("RESENT");
+      } else {
+        setError("resend_failed");
+      }
+    } catch {
+      setError("resend_failed");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -112,7 +144,55 @@ export default function LoginPage() {
             />
           </div>
 
-          {error && (
+          {/* ✅ Error Messages */}
+          {error === "EMAIL_NOT_VERIFIED" && (
+            <div
+              className="px-4 py-3 rounded-lg text-sm text-yellow-400 text-center space-y-2"
+              style={{
+                backgroundColor: "#FFAA0011",
+                border: "1px solid #FFAA0033",
+              }}
+            >
+              <p>📧 তোমার email verify হয়নি!</p>
+              <p className="text-yellow-300 text-xs">
+                {unverifiedEmail} এ verification email পাঠানো হয়েছিল।
+              </p>
+              <button
+                type="button"
+                onClick={handleResendVerification}
+                disabled={loading}
+                className="mt-1 text-xs underline text-yellow-200 hover:text-white transition disabled:opacity-50"
+              >
+                আবার verification email পাঠাও →
+              </button>
+            </div>
+          )}
+
+          {error === "RESENT" && (
+            <div
+              className="px-4 py-3 rounded-lg text-sm text-green-400 text-center"
+              style={{
+                backgroundColor: "#00FF0011",
+                border: "1px solid #00FF0033",
+              }}
+            >
+              ✅ Verification email পাঠানো হয়েছে! inbox চেক করো।
+            </div>
+          )}
+
+          {error === "resend_failed" && (
+            <div
+              className="px-4 py-3 rounded-lg text-sm text-red-400 text-center"
+              style={{
+                backgroundColor: "#FF000011",
+                border: "1px solid #FF444433",
+              }}
+            >
+              ⚠️ Email পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করো।
+            </div>
+          )}
+
+          {error && !["EMAIL_NOT_VERIFIED", "RESENT", "resend_failed"].includes(error) && (
             <div
               className="px-4 py-3 rounded-lg text-sm text-red-400 text-center"
               style={{
