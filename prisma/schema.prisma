@@ -23,6 +23,7 @@ model User {
  emailVerified     Boolean   @default(false)
   verificationToken String?   @unique
   tokenExpiry       DateTime?
+   phone  String?
 
   // একজন user অনেক video দেখতে পারে
   progress  VideoProgress[]
@@ -137,6 +138,8 @@ model Payment {
   sslSessionId  String?       @unique
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
+  paymentMethod String?   
+  phone         String?   
 
   user   User   @relation(fields: [userId], references: [id])
   course Course @relation(fields: [courseId], references: [id])

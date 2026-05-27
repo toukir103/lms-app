@@ -326,7 +326,7 @@ export default function CoursesPage() {
                       </span>
                     </div>
                     <Link
-                      href="/register"
+                      href={`/enrollment?course=${course.id}`}
                       className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-white transition-all hover:scale-105"
                       style={{
                         background: `linear-gradient(135deg, ${course.color}, #00AEEF)`,

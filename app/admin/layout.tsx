@@ -55,6 +55,12 @@ export default async function AdminLayout({
           >
             👥 Students
           </Link>
+          <Link
+            href="/admin/enroll"
+            className="flex items-center gap-3 px-4 py-3 rounded-lg text-blue-100 hover:bg-blue-600 hover:text-white transition font-medium"
+          >
+            📝 Student Enroll
+          </Link>
         </nav>
 
         {/* Bottom - Logout */}

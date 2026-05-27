@@ -1,8 +1,8 @@
 import { auth } from "@/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import MobileDrawer from "./components/MobileDrawer";
 import DesktopNav from "./components/DesktopNav";
+import MobileDrawer from "./components/MobileDrawer";
 
 const colors = {
   background: "#F4F8FF",
@@ -26,8 +26,14 @@ export default async function DashboardLayout({
   const userEmail = session.user?.email ?? "";
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", backgroundColor: colors.background }}>
-
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        backgroundColor: colors.background,
+      }}
+    >
       {/* NAVBAR */}
       <nav
         style={{
@@ -45,20 +51,51 @@ export default async function DashboardLayout({
       >
         {/* Logo */}
         <Link href="/dashboard" style={{ textDecoration: "none" }}>
-          <span style={{ fontSize: "18px", fontWeight: 900, letterSpacing: "0.12em", color: colors.primary }}>
+          <span
+            style={{
+              fontSize: "18px",
+              fontWeight: 900,
+              letterSpacing: "0.12em",
+              color: colors.primary,
+            }}
+          >
             EAAC
           </span>
         </Link>
 
-        {/* Desktop Nav — client component, mobile তে নিজেই hide হবে */}
-        <DesktopNav userName={userName} userEmail={userEmail} />
+        {/* Desktop Nav + Settings link */}
+        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+          <Link
+            href="/dashboard/settings"
+            style={{
+              color: colors.primary,
+              fontWeight: 600,
+              textDecoration: "none",
+              fontSize: "14px",
+              display: "none", // mobile তে hide
+            }}
+            className="hidden md:block"
+          >
+            ⚙️ Settings
+          </Link>
+          <DesktopNav userName={userName} userEmail={userEmail} />
+        </div>
 
-        {/* Mobile Drawer — mobile তে নিজেই show হবে */}
+        {/* Mobile Drawer */}
         <MobileDrawer userName={userName} userEmail={userEmail} />
       </nav>
 
       {/* MAIN CONTENT */}
-      <main style={{ flex: 1, padding: "32px", maxWidth: "1280px", margin: "0 auto", width: "100%", color: colors.text }}>
+      <main
+        style={{
+          flex: 1,
+          padding: "32px",
+          maxWidth: "1280px",
+          margin: "0 auto",
+          width: "100%",
+          color: colors.text,
+        }}
+      >
         {children}
       </main>
 
