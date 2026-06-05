@@ -326,14 +326,9 @@ export default function CoursesPage() {
                       </span>
                     </div>
                     <Link
-                      href={`/enrollment?course=${course.id}`}
-                      className="flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-white transition-all hover:scale-105"
-                      style={{
-                        background: `linear-gradient(135deg, ${course.color}, #00AEEF)`,
-                        boxShadow: `0 4px 15px ${course.color}40`,
-                      }}
+                      href={`/enrollment?course=${encodeURIComponent(course.title)}`}
                     >
-                      ভর্তি হন <ChevronRight size={14} />
+                      ভর্তি হন
                     </Link>
                   </div>
                 </div>

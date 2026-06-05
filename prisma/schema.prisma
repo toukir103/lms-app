@@ -29,6 +29,7 @@ model User {
   progress  VideoProgress[]
   enrollments Enrollment[]
   payments    Payment[]
+  enrollmentRequests EnrollmentRequest[]
 }
 
 // User এর role
@@ -150,4 +151,27 @@ enum PaymentStatus {
   SUCCESS
   FAILED
   CANCELLED
+}
+
+
+model EnrollmentRequest {
+  id            String        @id @default(cuid())
+  name          String
+  email         String
+  phone         String
+  courseName    String
+  paymentMethod String
+  transactionId String        @unique
+  status        RequestStatus @default(PENDING)
+  adminNote     String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id])
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }
